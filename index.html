@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Хичээл: Хүснэгт, Зураг, Видео</title>
+    <style>
+        :root {
+            --bg-grad-1: rgba(26, 26, 46, 0.85);
+            --bg-grad-2: rgba(22, 33, 62, 0.9);
+            --bg-grad-3: rgba(15, 52, 96, 0.95);
+            --primary: #E94560;
+            --secondary: #0F3460;
+            --accent: #533483;
+            --text-main: #FFFFFF;
+            --text-muted: #D1D5DB;
+            --code-bg: rgba(40, 42, 54, 0.8);
+            --code-text: #50FA7B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #DC2626;
+            --info: #0891B2;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-code: Consolas, 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            /* Бодит зураг дээр gradient overlay тавьсан */
+            background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3)),
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff5e7e; }
+
+        /* --- Header & Tabs Navigation --- */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 15px rgba(233, 69, 96, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 10px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+            padding: 12px 35px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), #d23855);
+            color: white;
+            border: none;
+            box-shadow: 0 0 25px rgba(233, 69, 96, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            padding: 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        /* --- Tab 1: Судлах (Learn) --- */
+        .section-title {
+            margin-top: 40px;
+            color: #eee;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 5px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.05);
+            background: rgba(30, 30, 45, 0.7);
+        }
+
+        .card-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 25px;
+        }
+
+        .card-tag {
+            font-family: var(--font-code);
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(255,255,255,0.2);
+        }
+
+        .card-desc-short {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: rgba(0,0,0,0.5);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card.expanded .card-body {
+            max-height: 500px;
+        }
+
+        .card-inner-content {
+            padding: 20px 25px;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 12px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Card specific colors logic handled via inline styles in JS generation for cleaner CSS */
+        .text-primary { color: var(--primary); }
+        .text-secondary { color: #4A90E2; }
+        .text-accent { color: #B983FF; }
+        .text-success { color: var(--success); }
+        .text-warning { color: var(--warning); }
+        .text-info { color: #00E5FF; }
+        .text-danger { color: #FF5252; }
+
+        /* --- Tab 2: Дадлага (Practice) --- */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .step { opacity: 0.4; transition: all 0.3s; }
+        .step.active { opacity: 1; font-weight: bold; color: var(--primary); text-shadow: 0 0 8px rgba(233,69,96,0.5);}
+
+        .workspace {
+            position: relative;
+            height: 650px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Notepad UI */
+        .notepad {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 10;
+        }
+
+        .np-titlebar {
+            background: #0078D4; 
+            color: white;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        .np-controls span {
+            display: inline-block;
+            width: 35px;
+            text-align: center;
+            padding: 3px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .np-controls span:hover { background: rgba(255,255,255,0.2); }
+        .np-controls .close:hover { background: #E81123; }
+
+        .np-menubar {
+            background: #F0F0F0;
+            padding: 2px 10px;
+            font-size: 13px;
+            display: flex;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .np-menu-item {
+            padding: 4px 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .np-menu-item:hover { background: #D5E1F2; border: 1px solid #99C1E7; padding: 3px 9px; border-radius: 2px;}
+
+        .np-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #F2F2F2;
+            border: 1px solid #ccc;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+            min-width: 160px;
+            z-index: 100;
+        }
+        .np-menu-item.active .np-dropdown { display: block; }
+        .np-dropdown-item {
+            padding: 6px 20px;
+            color: #000;
+        }
+        .np-dropdown-item:hover { background: #91C9F7; }
+        .highlight-save { background: #E1EAF5; font-weight: bold; }
+
+        .np-textarea {
+            flex-grow: 1;
+            width: 100%;
+            resize: none;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-code);
+            font-size: 14px;
+            outline: none;
+            line-height: 1.5;
+            background: #FAFAFA;
+        }
+
+        /* Browser UI */
+        .browser {
+            width: 100%;
+            height: 100%;
+            background: #f1f3f4;
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 5;
+        }
+
+        .browser-top {
+            background: #dee1e6;
+            padding: 10px 10px 0 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .browser-tab {
+            background: #fff;
+            display: inline-block;
+            padding: 6px 20px 6px 15px;
+            border-radius: 8px 8px 0 0;
+            font-size: 13px;
+            color: #333;
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+        }
+
+        .browser-address-bar {
+            background: #fff;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .address-input {
+            width: 100%;
+            background: #f1f3f4;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 13px;
+            color: #333;
+            outline: none;
+        }
+        .address-input:focus { border-color: #4A90E2; background: #fff;}
+
+        .browser-iframe {
+            flex-grow: 1;
+            width: 100%;
+            border: none;
+            background: white;
+        }
+
+        .action-buttons {
+            margin-top: 25px;
+            display: none;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #d23855); color: white; }
+        .btn-secondary { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.2);}
+
+        /* Save Modal */
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+        .modal {
+            background: #f0f0f0;
+            color: black;
+            width: 420px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: white;
+            padding: 12px 15px;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+        }
+        .modal-body { padding: 25px; }
+        .input-group {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .input-group label { width: 90px; font-size: 13px; }
+        .input-group input, .input-group select {
+            flex-grow: 1;
+            padding: 5px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .modal-footer {
+            padding: 12px 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #e9e9e9;
+            border-top: 1px solid #ddd;
+        }
+        .modal-btn {
+            padding: 5px 20px;
+            border: 1px solid #adadad;
+            background: #e1e1e1;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .modal-btn:hover { background: #e5f1fb; border-color: #0078d7;}
+        .msg-box { font-size: 13px; margin-top: 15px; display: none; padding: 8px; border-radius: 4px;}
+        .msg-success { color: #108043; background: #e3f2e8; border: 1px solid #108043;}
+        .msg-warning { color: #d97706; background: #fef3c7; border: 1px solid #d97706;}
+
+        /* --- Tab 3: Quiz --- */
+        .quiz-container {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .progress-container {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #ff5e7e);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        .score-text { text-align: right; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem;}
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .question-text { font-size: 1.2rem; margin-bottom: 20px; font-weight: 500;}
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: var(--font-code);
+            font-size: 1rem;
+        }
+
+        .option-btn:hover:not(:disabled) { background: rgba(255,255,255,0.15); transform: translateY(-2px);}
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.4);
+            border-color: var(--success);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+        .option-btn.incorrect {
+            background: rgba(220, 38, 38, 0.4);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        /* --- Tab 4: Жишээ (Examples) --- */
+        .example-section {
+            margin-bottom: 50px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .example-header {
+            padding: 18px 25px;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .example-title { font-size: 1.3rem; font-weight: bold; color: var(--primary);}
+
+        .example-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .example-code {
+            padding: 25px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            font-family: var(--font-code);
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .example-preview {
+            background: #f9f9f9;
+            border-left: 1px solid #333;
+        }
+
+        .example-preview iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+        }
+
+        .copy-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(16,185,129,0.3);
+        }
+        .copy-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16,185,129,0.4); }
+
+        /* --- Tab 5: Game (Memory) --- */
+        .game-header-ui {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .memory-game-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            perspective: 1000px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .memory-card {
+            width: 100%;
+            aspect-ratio: 1;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            cursor: pointer;
+        }
+        .memory-card.flip { transform: rotateY(180deg); }
+        .memory-card.matched {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s 0.6s, opacity 0.6s;
+        }
+        .front-face, .back-face {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            word-break: break-word;
+        }
+        .front-face {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            transform: rotateY(180deg);
+            font-family: var(--font-code);
+            color: #fff;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .back-face {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(8px);
+            font-size: 3rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(233,69,96,0.6);
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .front-face.text-card {
+            background: linear-gradient(135deg, var(--success), #047857);
+            font-family: var(--font-main);
+            font-size: 1.15rem;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .example-body { grid-template-columns: 1fr; }
+            .example-preview { border-left: none; border-top: 1px solid #444; }
+            .np-menubar { flex-wrap: wrap; }
+            .memory-game-container { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .front-face { font-size: 0.95rem; }
+            .tabs { flex-direction: column; align-items: stretch; }
+            .tab-btn { border-radius: 8px; }
+        }
+        @media (max-width: 480px) {
+            .memory-game-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HTML Хичээл: Хүснэгт, Зураг, Видео</h1>
+        <div class="tabs" id="tabs">
+            <button class="tab-btn active" onclick="openTab('tab-learn', this)">Судлах</button>
+            <button class="tab-btn" onclick="openTab('tab-practice', this)">Дадлага</button>
+            <button class="tab-btn" onclick="openTab('tab-quiz', this)">Quiz</button>
+            <button class="tab-btn" onclick="openTab('tab-examples', this)">Жишээ</button>
+            <button class="tab-btn" onclick="openTab('tab-game', this)">Тоглоом</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- TAB 1: СУДЛАХ -->
+        <div id="tab-learn" class="tab-content active">
+            <h2>Танилцуулга</h2>
+            <p style="font-size: 1.1rem; color: #ddd; margin-bottom: 20px;">Энэхүү хичээлээр HTML хуудсанд мэдээллийг хүснэгтээр харуулах, зураг оруулах болон видео байрлуулах тагуудтай танилцах болно. Картууд дээр дарж дэлгэрэнгүй мэдээлэл болон кодыг харна уу.</p>
+
+            <h3 class="section-title">Хүснэгт (Table) үүсгэх</h3>
+            <div class="cards-grid" id="cards-table">
+                <!-- Cards will be injected by JS -->
+            </div>
+
+            <h3 class="section-title">Зураг (Image) оруулах</h3>
+            <div class="cards-grid" id="cards-image">
+                 <!-- Cards will be injected by JS -->
+            </div>
+
+            <h3 class="section-title">Видео болон Аудио (Video/Audio)</h3>
+            <div class="cards-grid" id="cards-video">
+                 <!-- Cards will be injected by JS -->
+            </div>
+        </div>
+
+        <!-- TAB 2: ДАДЛАГА -->
+        <div id="tab-practice" class="tab-content">
+            <h2>Код бичиж турших</h2>
+            <div class="steps-indicator">
+                <span class="step active" id="step-1">1. Notepad нээх</span> &rarr;
+                <span class="step active" id="step-2">2. Код бичих</span> &rarr;
+                <span class="step" id="step-3">3. Save As (.html)</span> &rarr;
+                <span class="step" id="step-4">4. Browser-т нээх</span>
+            </div>
+
+            <div class="workspace">
+                <!-- Notepad App -->
+                <div class="notepad" id="notepad-app">
+                    <div class="np-titlebar">
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="white"><path d="M2 1h12v14H2z" fill="#0078D4"/><path d="M3 2h10v12H3z" fill="white"/><path d="M4 4h8v1H4zm0 2h8v1H4zm0 2h8v1H4zm0 2h5v1H4z" fill="#ccc"/></svg>
+                            Untitled - Notepad
+                        </div>
+                        <div class="np-controls">
+                            <span>&#8211;</span>
+                            <span>&#9744;</span>
+                            <span class="close">&#10005;</span>
+                        </div>
+                    </div>
+                    <div class="np-menubar">
+                        <div class="np-menu-item" id="file-menu-btn">File
+                            <div class="np-dropdown" id="file-menu-dropdown">
+                                <div class="np-dropdown-item">New</div>
+                                <div class="np-dropdown-item">Open...</div>
+                                <div class="np-dropdown-item">Save</div>
+                                <div class="np-dropdown-item highlight-save" onclick="showSaveModal()">Save As...</div>
+                                <div style="height:1px; background:#ccc; margin:3px 0;"></div>
+                                <div class="np-dropdown-item">Exit</div>
+                            </div>
+                        </div>
+                        <div class="np-menu-item">Edit</div>
+                        <div class="np-menu-item">Format</div>
+                        <div class="np-menu-item">View</div>
+                        <div class="np-menu-item">Help</div>
+                    </div>
+                    <!-- Added a beautifully styled default code snippet with a real Unsplash image -->
+                    <textarea class="np-textarea" id="code-editor" spellcheck="false">
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Миний анги</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: #f4f7f6; padding: 20px; color: #333;">
+  <h1 style="color: #E94560; border-bottom: 2px solid #E94560; padding-bottom: 10px;">11А ангийн танилцуулга</h1>
+  
+  <!-- Бодит ангийн зураг (Unsplash) -->
+  <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80" alt="Ангийн зураг" width="500" style="border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.15); margin-bottom: 20px;">
+  
+  <h2 style="color: #0F3460;">Сурагчид</h2>
+  <table border="1" cellpadding="8" cellspacing="0" style="background: white; width: 100%; max-width: 500px; text-align: left; border-collapse: collapse;">
+    <tr style="background-color: #0F3460; color: white;">
+      <th>Нэр</th>
+      <th>Хүйс</th>
+      <th>Хобби</th>
+    </tr>
+    <tr>
+      <td>Бат</td>
+      <td>Эрэгтэй</td>
+      <td>Тоглоом, Спорт</td>
+    </tr>
+    <tr>
+      <td>Сараа</td>
+      <td>Эмэгтэй</td>
+      <td>Зураг зурах, Бүжиг</td>
+    </tr>
+  </table>
+
+  <h2 style="color: #0F3460; margin-top: 30px;">Дуртай видео</h2>
+  <iframe width="500" height="300" src="https://www.youtube.com/embed/pQN-pnXPaVg" style="border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.15); border: none;"></iframe>
+</body>
+</html></textarea>
+                </div>
+
+                <!-- Save As Modal -->
+                <div class="modal-overlay" id="save-modal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <span>Save As</span>
+                            <span style="cursor:pointer;" onclick="hideSaveModal()">&#10005;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="input-group">
+                                <label>File name:</label>
+                                <input type="text" id="filename-input" value="index">
+                            </div>
+                            <div class="input-group">
+                                <label>Save as type:</label>
+                                <select id="filetype-select">
+                                    <option value=".html">All Files (*.*)</option>
+                                    <option value=".txt" selected>Text Documents (*.txt)</option>
+                                    <option value=".html">HTML Document (*.html)</option>
+                                </select>
+                            </div>
+                            <div id="save-msg" class="msg-box"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="modal-btn" onclick="processSave()">Save</button>
+                            <button class="modal-btn" onclick="hideSaveModal()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chrome Browser Simulation -->
+                <div class="browser" id="browser-app">
+                    <div class="browser-top">
+                        <div class="browser-tab" id="browser-tab-title">Миний анги</div>
+                    </div>
+                    <div class="browser-address-bar">
+                        <div style="display:flex; gap:10px; margin-right:15px; color:#555;">
+                            <span style="cursor:pointer;">&#8592;</span>
+                            <span style="cursor:pointer;">&#8594;</span>
+                            <span style="cursor:pointer;">&#10227;</span>
+                        </div>
+                        <input type="text" class="address-input" id="address-bar" value="file:///C:/Users/Desktop/index.html" readonly>
+                    </div>
+                    <iframe class="browser-iframe" id="preview-iframe"></iframe>
+                </div>
+            </div>
+
+            <div class="action-buttons" id="practice-actions">
+                <button class="btn btn-secondary" onclick="backToNotepad()">&#8592; Кодоо засах (Notepad)</button>
+            </div>
+        </div>
+
+        <!-- TAB 3: QUIZ -->
+        <div id="tab-quiz" class="tab-content">
+            <h2>Мэдлэг шалгах сорил</h2>
+            <div class="quiz-container">
+                <div class="score-text">Оноо: <span id="current-score">0</span> / 5</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+                <div id="quiz-questions-container">
+                    <!-- Questions injected here -->
+                </div>
+                <div id="quiz-result" style="display:none; text-align:center; margin-top:30px;">
+                    <h3 style="color:var(--success); font-size: 1.8rem; text-shadow: 0 0 10px rgba(16,185,129,0.5);">Баяр хүргэе! Та сорилыг дуусгалаа.</h3>
+                    <button class="btn btn-primary" style="margin-top:20px;" onclick="initQuiz()">Дахин эхлэх</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: ЖИШЭЭ -->
+        <div id="tab-examples" class="tab-content">
+            <h2>Бэлэн жишээнүүд</h2>
+            <p style="font-size: 1.1rem; color: #ddd; margin-bottom: 20px;">Доорх жишээнүүдийг судлаад, "Дадлага руу хуулах" товчийг дарж өөрөө өөрчилж үзээрэй. Бодит зургууд ашигласан.</p>
+            
+            <div id="examples-container">
+                <!-- Examples injected here -->
+            </div>
+        </div>
+
+        <!-- TAB 5: ТОГЛООМ -->
+        <div id="tab-game" class="tab-content">
+            <h2>Санах ойн тоглоом: Таг болон Тайлбар</h2>
+            <p style="font-size: 1.1rem; color: #ddd; margin-bottom: 20px;">HTML тагуудыг тэдгээрийн үүрэгтэй зөв холбоорой. Картуудыг эргүүлж ижил хосыг олно уу.</p>
+            
+            <div class="game-header-ui">
+                <div>Үйлдэл: <span id="game-moves" style="font-weight:bold; color:var(--success); font-size:1.3rem;">0</span></div>
+                <div id="game-status" style="font-size:1.15rem; color:var(--warning); font-weight: 500;">Хосуудыг олоорой!</div>
+                <button class="btn btn-primary" onclick="initMemoryGame()">Дахин эхлэх</button>
+            </div>
+
+            <div class="memory-game-container" id="memory-game-board">
+                <!-- Cards injected here -->
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Data Definitions ---
+
+        const learnData = [
+            { category: 'table', tag: '&lt;table&gt;', name: 'Хүснэгт эхлэх таг', color: 'primary', desc: 'Хүснэгтийн үндсэн хүрээ. Дотор нь мөр, нүднүүд байрлана.', code: '<table border="1">\n  ...\n</table>' },
+            { category: 'table', tag: '&lt;tr&gt;', name: 'Мөр үүсгэх (Table Row)', color: 'secondary', desc: 'Хүснэгтэд хэвтээ чиглэлд нэг мөр нэмнэ.', code: '<tr>\n  <td>Нүд 1</td>\n  <td>Нүд 2</td>\n</tr>' },
+            { category: 'table', tag: '&lt;th&gt;', name: 'Толгой нүд (Table Header)', color: 'accent', desc: 'Баганын нэр бичихэд ашиглана. Текст нь тод (bold), голлож харагдана.', code: '<tr>\n  <th>Нэр</th>\n  <th>Нас</th>\n</tr>' },
+            { category: 'table', tag: '&lt;td&gt;', name: 'Энгийн нүд (Table Data)', color: 'success', desc: 'Хүснэгтийн мэдээлэл агуулах энгийн нүд.', code: '<tr>\n  <td>Бат</td>\n  <td>16</td>\n</tr>' },
+            { category: 'table', tag: 'colspan', name: 'Баганыг нэгтгэх', color: 'warning', desc: 'Нэг нүдийг хэд хэдэн баганын өргөнтэй болгож хэвтээгээр нэгтгэнэ.', code: '<td colspan="2">Энэ нүд 2 багана эзэлнэ</td>' },
+            { category: 'table', tag: 'rowspan', name: 'Мөрийг нэгтгэх', color: 'info', desc: 'Нэг нүдийг хэд хэдэн мөрийн өндөртэй болгож босоогоор нэгтгэнэ.', code: '<td rowspan="2">Энэ нүд 2 мөр эзэлнэ</td>' },
+            { category: 'table', tag: 'border', name: 'Хүснэгтийн хүрээ', color: 'danger', desc: 'Хүснэгтийн гадна болон дотор зураасыг харуулна.', code: '<table border="1">\n  ...\n</table>' },
+
+            // Updated with realistic Unsplash URLs for examples
+            { category: 'image', tag: '&lt;img&gt;', name: 'Зураг оруулах таг', color: 'primary', desc: 'Вэб хуудсанд зураг оруулна. Энэ нь хаах таггүй (empty tag) юм.', code: '<img src="https://images.unsplash.com/photo-1542640244-7e672d6cb466?w=400" alt="Байгаль">' },
+            { category: 'image', tag: 'src', name: 'Зургийн байршил', color: 'secondary', desc: 'Зургийн файлын нэр эсвэл интернэт дэх хаягийг (URL) заана.', code: '<img src="https://images.unsplash.com/photo-1596700557430-106518174fde?w=400">' },
+            { category: 'image', tag: 'alt', name: 'Тайлбар текст', color: 'accent', desc: 'Зураг уншигдахгүй үед гарах текст эсвэл хараагүй хүмүүст уншиж өгөх тайлбар.', code: '<img src="cat.jpg" alt="Хар муурны зураг">' },
+            { category: 'image', tag: 'width/height', name: 'Зургийн хэмжээ', color: 'success', desc: 'Зургийн өргөн болон өндрийг пикселээр (pixel) тохируулна.', code: '<img src="https://images.unsplash.com/photo-1558235232-47c40d16d6bd?w=400" width="300" height="200">' },
+
+            { category: 'video', tag: '&lt;video&gt;', name: 'Видео тоглуулах', color: 'secondary', desc: 'Компьютер дээрх видео файлыг тоглуулна. controls attribute нь тоглуулах товчлууруудыг гаргана.', code: '<video src="movie.mp4" controls width="400">\n</video>' },
+            { category: 'video', tag: '&lt;iframe&gt;', name: 'YouTube видео embed хийх', color: 'danger', desc: 'Өөр вэбсайтын (жишээ нь YouTube) контентыг өөрийн хуудсанд шигтгэж харуулна.', code: '<iframe width="560" height="315" src="https://www.youtube.com/embed/pQN-pnXPaVg"></iframe>' },
+            { category: 'video', tag: '&lt;audio&gt;', name: 'Аудио файл тоглуулах', color: 'accent', desc: 'Дуу, хөгжим тоглуулах таг.', code: '<audio src="song.mp3" controls>\n</audio>' }
+        ];
+
+        const allQuizQuestions = [
+            { q: "Хүснэгтийн мөр ямар тагаар үүсгэх вэ?", options: ["&lt;td&gt;", "&lt;table&gt;", "&lt;tr&gt;", "&lt;th&gt;"], a: 2 },
+            { q: "Зураг оруулах таг юу вэ?", options: ["&lt;pic&gt;", "&lt;img&gt;", "&lt;image&gt;", "&lt;photo&gt;"], a: 1 },
+            { q: "Хүснэгтийн толгой нүд ямар таг вэ?", options: ["&lt;tr&gt;", "&lt;td&gt;", "&lt;th&gt;", "&lt;head&gt;"], a: 2 },
+            { q: "YouTube видео embed хийх таг юу вэ?", options: ["&lt;video&gt;", "&lt;embed&gt;", "&lt;iframe&gt;", "&lt;youtube&gt;"], a: 2 },
+            { q: "img тагийн alt attribute юунд хэрэгтэй вэ?", options: ["Өнгө өөрчлөх", "Хэмжээ өөрчлөх", "Тайлбар текст", "Холбоос нэмэх"], a: 2 },
+            { q: "Баганыг нэгтгэх attribute юу вэ?", options: ["rowspan", "merge", "colspan", "combine"], a: 2 },
+            { q: "video тагт controls attribute юунд хэрэгтэй?", options: ["Хэмжээ тохируулах", "Тоглуулах товч гаргах", "Өнгө өөрчлөх", "Нэр өгөх"], a: 1 },
+            { q: "img таг хаах таг хэрэгтэй юу?", options: ["Тийм &lt;/img&gt;", "Хэрэггүй", "Тийм &lt;/image&gt;", "Тийм &lt;/pic&gt;"], a: 1 }
+        ];
+
+        const examplesData = [
+            {
+                id: 'ex1',
+                title: 'Хичээлийн хуваарь (Хүснэгт)',
+                code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>Хуваарь</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, sans-serif; padding:20px; background: #eef2f3; color: #333;">
+  <h2 style="color: #0F3460; text-align: center;">Хичээлийн хуваарь</h2>
+  <table border="1" cellspacing="0" cellpadding="10" style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
+    <tr style="background-color: #E94560; color: white;">
+      <th>Цаг</th>
+      <th>Даваа</th>
+      <th>Мягмар</th>
+      <th>Лхагва</th>
+    </tr>
+    <tr style="text-align: center;">
+      <td><b>8:00</b></td>
+      <td>Математик</td>
+      <td>Физик</td>
+      <td>Англи хэл</td>
+    </tr>
+    <tr style="background-color: #f9f9f9; text-align: center;">
+      <td><b>9:00</b></td>
+      <td style="color: #E94560;"><b>Мэдээлэл зүй</b></td>
+      <td>Монгол хэл</td>
+      <td>Түүх</td>
+    </tr>
+    <tr style="text-align: center;">
+      <td><b>10:00</b></td>
+      <td>Биеийн тамир</td>
+      <td>Хими</td>
+      <td>Математик</td>
+    </tr>
+  </table>
+</body>
+</html>`
+            },
+            {
+                id: 'ex2',
+                title: 'Зурагт хуудас (Бодит зургууд)',
+                code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>Зурагт хуудас</title>
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; text-align:center; background: #fdfbfb; margin: 0; padding: 20px;">
+  <h1 style="color:#0F3460; font-size: 28px;">Монголын үзэсгэлэнт байгаль</h1>
+  
+  <div style="margin-bottom: 30px;">
+    <img src="https://images.unsplash.com/photo-1596700557430-106518174fde?auto=format&fit=crop&w=600&q=80" alt="Тэрэлж" width="450" style="border-radius:15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+    <p style="font-size: 18px; color: #555;"><b>Тэрэлж</b> - Үзэсгэлэнт байгаль, хад чулууны орон</p>
+  </div>
+  
+  <hr style="width: 50%; border: 1px solid #ddd; margin: 20px auto;">
+  
+  <div>
+    <img src="https://images.unsplash.com/photo-1542640244-7e672d6cb466?auto=format&fit=crop&w=600&q=80" alt="Хөвсгөл" width="450" style="border-radius:15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+    <p style="font-size: 18px; color: #555;"><i>Хөвсгөл нуур</i> - Монголын цэнхэр сувд</p>
+  </div>
+</body>
+</html>`
+            },
+            {
+                id: 'ex3',
+                title: 'Видео хуудас',
+                code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>Видео</title>
+</head>
+<body style="font-family: 'Segoe UI', sans-serif; background:linear-gradient(to right, #ece9e6, #ffffff); padding:30px; text-align: center;">
+  <h1 style="color: #333;">Хэрэгтэй бичлэгүүд</h1>
+  
+  <div style="background:white; padding:25px; border-radius:15px; display:inline-block; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+    <h2 style="color: #E94560; margin-top: 0;">HTML хэрхэн ажилладаг вэ?</h2>
+    
+    <!-- YouTube Video -->
+    <iframe width="500" height="280" src="https://www.youtube.com/embed/pQN-pnXPaVg" title="YouTube video player" style="border-radius: 10px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    
+    <p style="color: #666; font-size: 16px; margin-top: 15px;">Энэ бичлэгээс вэб хуудас хэрхэн бүтдэг талаар <b>товчхон</b> мэдэж аваарай.</p>
+  </div>
+</body>
+</html>`
+            }
+        ];
+
+        // --- Tab Logic ---
+        function openTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if(btn) btn.classList.add('active');
+        }
+
+        // --- Render Learn Cards ---
+        function renderLearnCards() {
+            const containers = {
+                table: document.getElementById('cards-table'),
+                image: document.getElementById('cards-image'),
+                video: document.getElementById('cards-video')
+            };
+
+            learnData.forEach(data => {
+                const card = document.createElement('div');
+                card.className = `card`;
+                // Apply color logic dynamically via inline style to keep CSS cleaner and scalable
+                card.style.borderLeftColor = `var(--${data.color})`;
+                
+                card.innerHTML = `
+                    <div class="card-header" onclick="this.parentElement.classList.toggle('expanded')">
+                        <div>
+                            <div class="card-tag text-${data.color}">${data.tag}</div>
+                            <div class="card-desc-short">${data.name}</div>
+                        </div>
+                        <div class="text-${data.color}" style="font-size: 1.2rem; transition: transform 0.3s;">▼</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-inner-content">
+                            <p>${data.desc}</p>
+                            <div class="code-block">${data.code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add simple rotation animation to arrow
+                const arrow = card.querySelector('.text-' + data.color);
+                card.addEventListener('click', () => {
+                   if(card.classList.contains('expanded')) {
+                       arrow.style.transform = 'rotate(180deg)';
+                   } else {
+                       arrow.style.transform = 'rotate(0deg)';
+                   }
+                });
+
+                containers[data.category].appendChild(card);
+            });
+        }
+
+        // --- Practice (Notepad/Browser) Logic ---
+        const notepadApp = document.getElementById('notepad-app');
+        const browserApp = document.getElementById('browser-app');
+        const saveModal = document.getElementById('save-modal');
+        const fileMenuBtn = document.getElementById('file-menu-btn');
+        const codeEditor = document.getElementById('code-editor');
+        const previewIframe = document.getElementById('preview-iframe');
+        const step3 = document.getElementById('step-3');
+        const step4 = document.getElementById('step-4');
+        const actionBtns = document.getElementById('practice-actions');
+
+        // Toggle File menu
+        fileMenuBtn.addEventListener('click', function(e) {
+            this.classList.toggle('active');
+            e.stopPropagation();
+        });
+        document.addEventListener('click', () => fileMenuBtn.classList.remove('active'));
+
+        function showSaveModal() {
+            saveModal.style.display = 'flex';
+            document.getElementById('save-msg').style.display = 'none';
+        }
+
+        function hideSaveModal() {
+            saveModal.style.display = 'none';
+        }
+
+        function processSave() {
+            const filename = document.getElementById('filename-input').value;
+            let ext = document.getElementById('filetype-select').value;
+            const msgBox = document.getElementById('save-msg');
+            
+            // If user typed extension in filename, respect it, else use dropdown
+            if(filename.includes('.')) {
+                ext = filename.substring(filename.lastIndexOf('.'));
+            }
+
+            msgBox.style.display = 'block';
+
+            if (ext.toLowerCase() === '.html' || ext.toLowerCase() === '.htm') {
+                msgBox.className = 'msg-box msg-success';
+                msgBox.innerText = "Амжилттай хадгалагдлаа! Browser-т нээж байна...";
+                step3.classList.add('active');
+                
+                setTimeout(() => {
+                    hideSaveModal();
+                    openBrowserView(filename.endsWith(ext) ? filename : filename + ext);
+                }, 1000);
+            } else {
+                msgBox.className = 'msg-box msg-warning';
+                msgBox.innerText = "Анхаар: Вэб хуудас үүсгэхийн тулд .html өргөтгөлтэй хадгалах хэрэгтэй!";
+            }
+        }
+
+        function extractTitle(html) {
+            const match = html.match(/<title>(.*?)<\/title>/i);
+            return match ? match[1] : 'Untitled Document';
+        }
+
+        function openBrowserView(fullFilename) {
+            notepadApp.style.display = 'none';
+            browserApp.style.display = 'flex';
+            actionBtns.style.display = 'flex';
+            step4.classList.add('active');
+
+            const code = codeEditor.value;
+            document.getElementById('browser-tab-title').innerText = extractTitle(code);
+            document.getElementById('address-bar').value = `file:///C:/Users/Desktop/${fullFilename}`;
+            
+            // Render HTML in iframe
+            previewIframe.srcdoc = code;
+        }
+
+        function backToNotepad() {
+            browserApp.style.display = 'none';
+            notepadApp.style.display = 'flex';
+            actionBtns.style.display = 'none';
+            // Reset steps visually slightly to indicate mode
+            step4.classList.remove('active');
+        }
+
+        function loadCodeToPractice(codeStr) {
+            codeEditor.value = codeStr;
+            openTab('tab-practice', document.querySelectorAll('.tab-btn')[1]);
+            backToNotepad(); // Ensure we are in edit mode
+            
+            // Visual hint
+            codeEditor.style.background = '#e8f0fe';
+            setTimeout(() => codeEditor.style.background = '#FAFAFA', 500);
+        }
+
+
+        // --- Quiz Logic ---
+        let quizQuestions = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answeredQuestions = 0;
+
+        function initQuiz() {
+            // Shuffle and pick 5
+            const shuffled = [...allQuizQuestions].sort(() => 0.5 - Math.random());
+            quizQuestions = shuffled.slice(0, 5);
+            score = 0;
+            answeredQuestions = 0;
+            
+            document.getElementById('current-score').innerText = '0';
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz-result').style.display = 'none';
+            
+            renderQuizQuestions();
+        }
+
+        function renderQuizQuestions() {
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-card';
+                qDiv.id = `q-card-${index}`;
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHtml += `<button class="option-btn" onclick="checkAnswer(${index}, ${optIndex}, this)">${opt}</button>`;
+                });
+
+                qDiv.innerHTML = `
+                    <div class="question-text">${index + 1}. ${q.q}</div>
+                    <div class="options-grid">${optionsHtml}</div>
+                `;
+                container.appendChild(qDiv);
+            });
+        }
+
+        function checkAnswer(qIndex, selectedOptIndex, btnElement) {
+            const question = quizQuestions[qIndex];
+            const card = document.getElementById(`q-card-${qIndex}`);
+            const buttons = card.querySelectorAll('.option-btn');
+            
+            // Disable all buttons in this card
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedOptIndex === question.a) {
+                btnElement.classList.add('correct');
+                score++;
+                document.getElementById('current-score').innerText = score;
+            } else {
+                btnElement.classList.add('incorrect');
+                // Highlight correct one
+                buttons[question.a].classList.add('correct');
+            }
+
+            answeredQuestions++;
+            document.getElementById('quiz-progress').style.width = `${(answeredQuestions / 5) * 100}%`;
+
+            if (answeredQuestions === 5) {
+                setTimeout(() => {
+                    document.getElementById('quiz-result').style.display = 'block';
+                }, 500);
+            }
+        }
+
+        // --- Render Examples ---
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            
+            examplesData.forEach((ex, index) => {
+                const section = document.createElement('div');
+                section.className = 'example-section';
+                
+                // Escape code for display
+                const escapedCode = ex.code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                // Create a temporary textarea to hold raw code for copying
+                const rawDataId = `raw-code-${index}`;
+
+                section.innerHTML = `
+                    <div class="example-header">
+                        <span class="example-title">${ex.title}</span>
+                        <button class="copy-btn" onclick="loadCodeToPractice(document.getElementById('${rawDataId}').value)">Энэ кодыг Дадлага хэсэгт хуулж засах &rarr;</button>
+                    </div>
+                    <div class="example-body">
+                        <div class="example-code">${escapedCode}</div>
+                        <div class="example-preview">
+                            <iframe srcdoc="${ex.code.replace(/"/g, '&quot;')}"></iframe>
+                        </div>
+                    </div>
+                    <textarea id="${rawDataId}" style="display:none;">${ex.code}</textarea>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+
+        // --- Game Logic ---
+        const gameCardsData = [
+            { type: 'tag', content: '&lt;table&gt;', match: 'table' },
+            { type: 'text', content: 'Хүснэгт эхлэх', match: 'table' },
+            { type: 'tag', content: '&lt;tr&gt;', match: 'tr' },
+            { type: 'text', content: 'Мөр үүсгэх', match: 'tr' },
+            { type: 'tag', content: '&lt;img&gt;', match: 'img' },
+            { type: 'text', content: 'Зураг оруулах', match: 'img' },
+            { type: 'tag', content: 'colspan', match: 'colspan' },
+            { type: 'text', content: 'Баганыг нэгтгэх', match: 'colspan' },
+            { type: 'tag', content: '&lt;video&gt;', match: 'video' },
+            { type: 'text', content: 'Видео тоглуулах', match: 'video' },
+            { type: 'tag', content: '&lt;iframe&gt;', match: 'iframe' },
+            { type: 'text', content: 'YouTube шигтгэх', match: 'iframe' }
+        ];
+
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let matchesFound = 0;
+        let moves = 0;
+
+        function initMemoryGame() {
+            const gameBoard = document.getElementById('memory-game-board');
+            gameBoard.innerHTML = '';
+            matchesFound = 0;
+            moves = 0;
+            document.getElementById('game-moves').innerText = moves;
+            document.getElementById('game-status').innerHTML = 'Хосуудыг олоорой!';
+            
+            // Shuffle
+            const shuffled = [...gameCardsData].sort(() => 0.5 - Math.random());
+            
+            shuffled.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.classList.add('memory-card');
+                cardEl.dataset.match = card.match;
+                
+                const frontClass = card.type === 'text' ? 'front-face text-card' : 'front-face';
+                
+                cardEl.innerHTML = `
+                    <div class="${frontClass}">${card.content}</div>
+                    <div class="back-face">?</div>
+                `;
+                
+                cardEl.addEventListener('click', flipCard);
+                gameBoard.appendChild(cardEl);
+            });
+            resetBoard();
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flip');
+
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            moves++;
+            document.getElementById('game-moves').innerText = moves;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.match === secondCard.dataset.match;
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            
+            setTimeout(() => {
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                resetBoard();
+                matchesFound++;
+                if (matchesFound === gameCardsData.length / 2) {
+                    document.getElementById('game-status').innerHTML = `<span style="color: var(--success); font-weight: bold; text-shadow: 0 0 10px rgba(16,185,129,0.5);">Баяр хүргэе! Яллаа!</span>`;
+                }
+            }, 600);
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flip');
+                secondCard.classList.remove('flip');
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+
+        // --- Initialization ---
+        window.onload = () => {
+            renderLearnCards();
+            initQuiz();
+            renderExamples();
+            initMemoryGame();
+        };
+
+    </script>
+</body>
+</html>
